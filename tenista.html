@@ -17,10 +17,8 @@
 <!--BODY-START-->
 <!--
   TENISTA · Coach Huguet
-  Una sola sessió (no rutina setmanal) per a un jugador de TENIS: pliometria de tren inferior, llançaments de pilota medicinal,
-  força de cames i core antirotació. No és pàdel: la guia de pàdel només s'ha fet servir com a format.
-  Sense dades del client: s'assumeix nivell intermedi (6-18 mesos de força, sense lesions). Regressions i progressions a la pestanya Sessió.
-  Pestanya Entrena en mode simple (sense apuntar kg ni enviar res al full). Quan se sàpiga el nom, canvia títol, h1 i fitxer.
+  Una sola sessió per a un jugador de tenis: pliometria, pilota medicinal, força de cames i core antirotació.
+  Només la sessió (nom de l'exercici, dosi i una mini explicació), sense ninots ni pestanyes, com va demanar l'Adrià.
 -->
 <title>Coach Huguet · Tenista</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -28,236 +26,68 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="comu/coach.css?v=4">
-<style>
-  .blk { font: 700 12px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--blue); margin: 22px 0 2px; }
-  .blk:first-of-type { margin-top: 4px; }
-  .blk span { color: var(--mut); letter-spacing: .04em; text-transform: none; font-weight: 600; }
-</style>
 
 <header>
   <div class="wrap">
     <div class="brand">Coach <span>Huguet</span> · Tenis</div>
     <h1><em>Sessió de potència</em></h1>
-    <p class="quote">"La pilota surt dels peus: cames que reboten, malucs que giren i un tronc que no es perd."</p>
     <div class="pills">
-      <span class="pill p-green">🎾 Rendiment en tenis</span>
-      <span class="pill p-red">⚡ Pliometria · ~95 salts</span>
-      <span class="pill p-amber">🏐 Pilota medicinal · ~70 llançaments</span>
+      <span class="pill p-green">🎾 Pliometria i pilota medicinal</span>
       <span class="pill p-blue">⏱️ 65-70 min</span>
     </div>
   </div>
 </header>
 
-<nav aria-label="Seccions">
-  <div class="in" role="tablist">
-    <button role="tab" data-t="perfil" aria-selected="true">Com és</button>
-    <button role="tab" data-t="entreno" aria-selected="false">Sessió</button>
-    <button role="tab" data-t="entrenar" aria-selected="false">▶ Entrena</button>
-    <button role="tab" data-t="biomecanica" aria-selected="false">Biomecànica</button>
-    <button role="tab" data-t="estrategia" aria-selected="false">Ajustar</button>
-  </div>
-</nav>
-
 <main class="wrap">
-
-  <!-- COM ÉS -->
-  <section id="perfil">
-    <h2>La <em>sessió</em></h2>
-    <div class="card hl">
-      <p>🎾 Al tenis els punts duren <b>5-10 segons</b>: arrencades, frenades, canvis de direcció laterals, un salt al servei i molta rotació a la dreta i al revés. Aquesta sessió entrena just això: <b>cames reactives</b>, <b>potència de rotació</b> i un <b>tronc que aguanta</b> el gir.</p>
-    </div>
+  <section id="entreno">
     <div class="card">
-      <div class="grid2">
-        <div class="stat"><div class="k">Nivell</div><div class="v">Intermedi</div></div>
-        <div class="stat"><div class="k">Durada</div><div class="v">65-70 min</div></div>
-        <div class="stat"><div class="k">Salts</div><div class="v">~95 contactes</div></div>
-        <div class="stat"><div class="k">Llançaments</div><div class="v">~70</div></div>
-      </div>
-      <p class="mut small" style="margin-top:10px">Nivell intermedi: entre 6 i 18 mesos fent força, sense lesions ni dolor. Si no és així, mira la pestanya Ajustar.</p>
-    </div>
-    <div class="card">
-      <h3>🧱 Els 6 blocs</h3>
-      <div class="day"><span class="d">1</span><span>Escalfament i activació <span class="tag t-rec">12 min</span><br><span class="mut small">Mobilitat, espatlla del servei i saltirons suaus</span></span></div>
-      <div class="day"><span class="d">2</span><span>Pliometria de cames <span class="tag t-box">15 min</span><br><span class="mut small">Frenar, saltar amunt, saltar de costat i reaccionar</span></span></div>
-      <div class="day"><span class="d">3</span><span>Pilota medicinal <span class="tag t-cardio">13 min</span><br><span class="mut small">Dreta, revés, servei i remat</span></span></div>
-      <div class="day"><span class="d">4</span><span>Força de cames <span class="tag t-gym">12 min</span><br><span class="mut small">Una cama, isquios i bessons</span></span></div>
-      <div class="day"><span class="d">5</span><span>Core antirotació <span class="tag t-pista">8 min</span><br><span class="mut small">Aguantar el gir i adductors</span></span></div>
-      <div class="day"><span class="d">6</span><span>Tornada a la calma <span class="tag t-rec">5 min</span></span></div>
-    </div>
-    <div class="card">
-      <h3>📏 Normes de la sessió</h3>
-      <p><b class="g">Qualitat abans que cansament.</b> Cada salt i cada llançament al màxim de velocitat. Si la sèrie es fa lenta o aterres fent soroll, para: ja n'hi ha prou.</p>
-      <p><b>Descansos complets:</b> la potència es treballa fresc. A la pliometria i als llançaments descansa el que posa cada exercici, encara que et trobis bé.</p>
-      <p><b>Aterratges:</b> silenciosos, amb el genoll mirant la punta del peu (que no es fiqui cap a dins).</p>
-      <p><b>Ordre:</b> es fa en aquest ordre. Primer la potència i, després, la força i el core, mai al revés.</p>
-      <p class="mut small">Material: calaix de 30-50 cm, pilota medicinal de 2 i 3-4 kg (amb rebot), slam ball de 4-6 kg, paret, goma elàstica, manuelles, banc i politja o goma per al Pallof.</p>
-    </div>
-  </section>
-
-  <!-- SESSIÓ: una sola targeta perquè la pestanya Entrena la faci tota seguida -->
-  <section id="entreno" hidden>
-    <h2>La teva <em>sessió</em></h2>
-    <div class="card hl">
-      <p>Fes els blocs en ordre. A la pestanya <b>▶ Entrena</b> marques cada sèrie i el descans comença sol.</p>
-      <p class="mut small">Cada ninot fa el moviment sencer, fase per fase i en ordre. La pilota verda és la medicinal, les fletxes taronges marquen la direcció i el con taronja és on has d'anar. Per què es fa cada fase, a la pestanya Biomecànica.</p>
+      <h3>1 · Escalfament <span class="tag t-rec">12 min</span></h3>
+      <div class="ex"><span class="n">Trot i desplaçaments de pista</span><span class="dose">5 min</span><span class="why">Trot suau, skipping, talons al cul, passos laterals encreuats i passos enrere. Acaba amb 3 acceleracions curtes al 70 %. Descans 30 s.</span></div>
+      <div class="ex"><span class="n">Gambada lateral amb rotació</span><span class="dose">2×5/costat</span><span class="why">Baixa a una cama amb el pit amunt i gira el tronc cap a la cama doblegada. Obre malucs i adductors. Descans 20 s.</span></div>
+      <div class="ex"><span class="n">Y-T amb goma</span><span class="dose">2×10</span><span class="why">Braços estirats i omòplats enrere. Prepara l'espatlla per al servei. Descans 20 s.</span></div>
+      <div class="ex"><span class="n">Rotació externa amb goma</span><span class="dose">2×12/braç</span><span class="why">Colze enganxat al cos a 90° i gira la mà cap enfora a poc a poc. Descans 20 s.</span></div>
+      <div class="ex"><span class="n">Saltirons de turmell (pogos)</span><span class="dose">2×10</span><span class="why">Cames gairebé rectes i rebot ràpid de puntetes, com si el terra cremés. Descans 30 s.</span></div>
     </div>
 
     <div class="card">
-      <h3>Sessió · Pliometria i pilota medicinal <span class="tag t-box">Potència</span></h3>
-
-      <p class="blk">1 · Escalfament <span>· 12 min</span></p>
-      <div class="ex" data-fig="run"><span class="n">Trot i desplaçaments de pista</span><span class="dose">5 min</span><span class="why">Trot suau, skipping, talons al cul, passos laterals encreuats i passos enrere. Acaba amb 3 acceleracions curtes al 70 %. Descans 30 s.</span></div>
-      <div class="ex" data-fig="latlungerot"><span class="n">Gambada lateral amb rotació</span><span class="dose">2×5/costat</span><span class="why">Baixa a una cama amb el pit amunt i gira el tronc cap a la cama doblegada. Obre malucs i adductors. Descans 20 s.</span></div>
-      <div class="ex" data-fig="ytband"><span class="n">Y-T amb goma</span><span class="dose">2×10</span><span class="why">Braços estirats i omòplats enrere. Prepara l'espatlla per al servei. Descans 20 s.</span></div>
-      <div class="ex" data-fig="extrot"><span class="n">Rotació externa amb goma</span><span class="dose">2×12/braç</span><span class="why">Colze enganxat al cos a 90° i gira la mà cap enfora a poc a poc. Descans 20 s.</span></div>
-      <div class="ex" data-fig="pogo"><span class="n">Saltirons de turmell (pogos)</span><span class="dose">2×10</span><span class="why">Cames gairebé rectes i rebot ràpid de puntetes, com si el terra cremés. Descans 30 s.</span></div>
-
-      <p class="blk">2 · Pliometria de cames <span>· 15 min</span></p>
-      <div class="ex" data-fig="snapdown"><span class="n">Snap down (frenada)</span><span class="dose">2×4</span><span class="why">De puntetes i braços amunt, cau de cop a mig esquat i queda't quiet 2 s. Aprens a frenar com a la xarxa. Descans 45 s.</span></div>
-      <div class="ex" data-fig="boxjump"><span class="n">Salt al calaix</span><span class="dose">4×3</span><span class="why">Calaix de 40-50 cm. Salta al màxim, aterra suau i baixa caminant, mai saltant. Descans 90 s.</span></div>
-      <div class="ex" data-fig="lateralhop"><span class="n">Skater amb aturada</span><span class="dose">3×3/costat</span><span class="why">Salt lateral llarg d'una cama a l'altra i aguanta 2 s a l'aterratge, genoll cap a la punta del peu. Com el desplaçament a la línia de fons. Descans 75 s.</span></div>
-      <div class="ex" data-fig="splitgo"><span class="n">Split step reactiu + primer pas</span><span class="dose">4×4</span><span class="why">Un company t'assenyala dreta o esquerra just quan aterres del split step: primer pas explosiu cap allà (2-3 m) i torna. Descans 60 s.</span></div>
-
-      <p class="blk">3 · Pilota medicinal <span>· 13 min</span></p>
-      <div class="ex" data-fig="rotthrow"><span class="n">Llançament rotacional paral·lel</span><span class="dose">3×4/costat</span><span class="why">Pilota de 3-4 kg. De costat a la paret, carrega a la cama de darrere i llança girant malucs i després espatlles. Gest de dreta i de revés a dues mans. Descans 60 s.</span></div>
-      <div class="ex" data-fig="rotstep"><span class="n">Llançament rotacional amb pas d'entrada</span><span class="dose">3×4/costat</span><span class="why">Pilota de 2-3 kg. Comença de costat a la paret amb els peus junts, fes el pas cap a la paret i llança. És el gest del cop: pas, gir de maluc i braços al final. Descans 60 s.</span></div>
-      <div class="ex" data-fig="ohthrow"><span class="n">Llançament per sobre del cap amb pas (servei)</span><span class="dose">3×5</span><span class="why">Pilota de 2 kg. Pilota darrere el cap, pas endavant i llança-la contra la paret estirant tot el cos. La força ve de les cames, no del braç. Descans 60 s.</span></div>
-      <div class="ex" data-fig="slam"><span class="n">Slam de pilota medicinal</span><span class="dose">2×5</span><span class="why">Slam ball de 4-6 kg. Puja de puntetes amb la pilota a dalt i clava-la a terra tancant el tronc. Com el remat. Descans 60 s.</span></div>
-
-      <p class="blk">4 · Força de cames <span>· 12 min</span></p>
-      <div class="ex" data-fig="bulgarian"><span class="n">Esquat búlgar amb manuelles</span><span class="dose">3×6/cama</span><span class="why">Peu del darrere al banc. Baixa en 2 s i puja ràpid. RPE 7-8: et queden 2-3 repeticions. Descans 90 s.</span></div>
-      <div class="ex" data-fig="rdldb"><span class="n">Pes mort romanès amb manuelles</span><span class="dose">3×8</span><span class="why">Maluc enrere i esquena recta; baixa fins a mitja canyella notant els isquios. Protegeix la cama a les frenades. Descans 75 s.</span></div>
-      <div class="ex" data-fig="calves1"><span class="n">Bessons a una cama</span><span class="dose">2×12/cama</span><span class="why">Sobre un esglaó, puja ràpid i baixa en 3 s. Turmell i tendó d'Aquil·les forts per als salts. Descans 45 s.</span></div>
-
-      <p class="blk">5 · Core antirotació <span>· 8 min</span></p>
-      <div class="ex" data-fig="pallof"><span class="n">Pallof press</span><span class="dose">3×10/costat</span><span class="why">De costat a la politja o a la goma, estira els braços i aguanta 2 s sense deixar que el tronc giri. Descans 30 s.</span></div>
-      <div class="ex" data-fig="sideplank"><span class="n">Planxa lateral</span><span class="dose">2×30 s/costat</span><span class="why">Colze sota l'espatlla i cos en línia. Maluc amunt, sense caure. Descans 30 s.</span></div>
-      <div class="ex" data-fig="copenshort"><span class="n">Copenhaguen curt</span><span class="dose">2×20 s/costat</span><span class="why">Genoll de dalt recolzat al banc. Adductors forts per als canvis de direcció laterals. Descans 30 s.</span></div>
-
-      <p class="blk">6 · Tornada a la calma <span>· 5 min</span></p>
-      <div class="ex" data-fig="walk"><span class="n">Caminar i estirar</span><span class="dose">5 min</span><span class="why">2 min caminant i respirant fondo. Després estira flexors de maluc, bessons, pectoral i la part de darrere de l'espatlla, 30 s cadascun.</span></div>
-    </div>
-  </section>
-
-  <!-- ENTRENA: es construeix sol a partir de la pestanya Sessió -->
-  <section id="entrenar" data-simple data-rest="90,60" hidden>
-    <h2>Entrena <em>ara</em></h2>
-    <div class="card hl"><p>Marca ○ en acabar cada sèrie: el descans comença sol.</p></div>
-    <div class="wk-days"></div>
-    <div class="wk-list"></div>
-    <div class="wk-pad"></div>
-  </section>
-
-  <!-- BIOMECÀNICA: per què cada exercici i què ha de passar a cada fase -->
-  <section id="biomecanica" hidden>
-    <h2>Estudi <em>biomecànic</em></h2>
-    <div class="card hl">
-      <p>🔗 <b>La cadena cinètica del tenis.</b> Tots els cops potents segueixen el mateix ordre: el peu empeny el terra, la força puja per <b>turmell, genoll i maluc</b>, els <b>malucs giren abans que les espatlles</b> i el braç i la raqueta arriben els últims. Cada segment frena quan l'altre accelera, i així la velocitat es va sumant fins a la raqueta. Si una baula falla (cames que no empenyen, tronc que es perd), el braç ho ha de compensar: menys velocitat i més risc per a l'espatlla i el colze.</p>
-      <p>Aquesta sessió entrena les baules en ordre: <b>terra i cames</b> (pliometria), <b>maluc i tronc</b> (pilota medicinal), <b>frenar i estabilitzar</b> (força i core).</p>
+      <h3>2 · Pliometria de cames <span class="tag t-rec">15 min</span></h3>
+      <div class="ex"><span class="n">Snap down (frenada)</span><span class="dose">2×4</span><span class="why">De puntetes i braços amunt, cau de cop a mig esquat i queda't quiet 2 s. Aprens a frenar com a la xarxa. Descans 45 s.</span></div>
+      <div class="ex"><span class="n">Salt al calaix</span><span class="dose">4×3</span><span class="why">Calaix de 40-50 cm. Salta al màxim, aterra suau i baixa caminant, mai saltant. Descans 90 s.</span></div>
+      <div class="ex"><span class="n">Skater amb aturada</span><span class="dose">3×3/costat</span><span class="why">Salt lateral llarg d'una cama a l'altra i aguanta 2 s a l'aterratge, genoll cap a la punta del peu. Com el desplaçament a la línia de fons. Descans 75 s.</span></div>
+      <div class="ex"><span class="n">Split step reactiu + primer pas</span><span class="dose">4×4</span><span class="why">Un company t'assenyala dreta o esquerra just quan aterres del split step: primer pas explosiu cap allà (2-3 m) i torna. Descans 60 s.</span></div>
     </div>
 
     <div class="card">
-      <h3>📐 Tres idees clau</h3>
-      <p><b class="g">Cicle estirament-escurçament.</b> Un múscul que s'estira just abans d'escurçar-se (contramoviment, rebot) produeix més força: el tendó guarda energia com una molla. Hi ha dues versions: la <b>ràpida</b> (contacte de menys de 0,25 s, com els pogos, l'skater o el split step) i la <b>lenta</b> (més de 0,25 s, com el salt al calaix). El tenis necessita totes dues: la ràpida per moure's i la lenta per al servei.</p>
-      <p><b class="g">Separació maluc-espatlla.</b> A la dreta, al revés i al servei, els malucs comencen a girar mentre les espatlles encara estan enrere. Aquest «estirament» del tronc (oblics i dorsal) és el motor del cop. Als llançaments, la pilota surt bé només si el maluc va primer.</p>
-      <p><b class="g">Frenar és tan important com accelerar.</b> Cada canvi de direcció comença amb una frenada a una cama (quàdriceps, glutis i isquios treballant en excèntric) i amb el genoll alineat amb el peu. Si el genoll es fica cap a dins (valg), la força es perd i el genoll pateix.</p>
+      <h3>3 · Pilota medicinal <span class="tag t-rec">13 min</span></h3>
+      <div class="ex"><span class="n">Llançament rotacional paral·lel</span><span class="dose">3×4/costat</span><span class="why">Pilota de 3-4 kg. De costat a la paret, carrega a la cama de darrere i llança girant malucs i després espatlles. Gest de dreta i de revés a dues mans. Descans 60 s.</span></div>
+      <div class="ex"><span class="n">Llançament rotacional amb pas d'entrada</span><span class="dose">3×4/costat</span><span class="why">Pilota de 2-3 kg. Comença de costat a la paret amb els peus junts, fes el pas cap a la paret i llança. És el gest del cop: pas, gir de maluc i braços al final. Descans 60 s.</span></div>
+      <div class="ex"><span class="n">Llançament per sobre del cap amb pas (servei)</span><span class="dose">3×5</span><span class="why">Pilota de 2 kg. Pilota darrere el cap, pas endavant i llança-la contra la paret estirant tot el cos. La força ve de les cames, no del braç. Descans 60 s.</span></div>
+      <div class="ex"><span class="n">Slam de pilota medicinal</span><span class="dose">2×5</span><span class="why">Slam ball de 4-6 kg. Puja de puntetes amb la pilota a dalt i clava-la a terra tancant el tronc. Com el remat. Descans 60 s.</span></div>
     </div>
 
     <div class="card">
-      <h3>1 · Escalfament</h3>
-      <p><b>Gambada lateral amb rotació.</b> Pla frontal: la cama del pas frena en excèntric (adductors de l'altra cama en estirament) i el tronc gira cap al genoll doblegat. Prepara el gest de la defensa oberta. <span class="mut">Error: el genoll passa per dins del peu.</span></p>
-      <p><b>Y-T i rotació externa amb goma.</b> Al servei l'espatlla arriba a girar enrere fins a uns 170° i després el manegot dels rotadors ha de frenar el braç. Activar el trapezi mitjà i inferior i el infraespinós protegeix l'espatlla abans de llançar. <span class="mut">Error: arronsar el coll o girar el tronc en lloc del braç.</span></p>
-      <p><b>Pogos.</b> Cicle ràpid amb el turmell com a molla: genoll gairebé quiet, tendó d'Aquil·les rígid i contacte curt de puntetes. És el mateix que fan els peus entre cop i cop. <span class="mut">Error: doblegar molt els genolls o caure amb el taló.</span></p>
+      <h3>4 · Força de cames <span class="tag t-rec">12 min</span></h3>
+      <div class="ex"><span class="n">Esquat búlgar amb manuelles</span><span class="dose">3×6/cama</span><span class="why">Peu del darrere al banc. Baixa en 2 s i puja ràpid. RPE 7-8: et queden 2-3 repeticions. Descans 90 s.</span></div>
+      <div class="ex"><span class="n">Pes mort romanès amb manuelles</span><span class="dose">3×8</span><span class="why">Maluc enrere i esquena recta; baixa fins a mitja canyella notant els isquios. Protegeix la cama a les frenades. Descans 75 s.</span></div>
+      <div class="ex"><span class="n">Bessons a una cama</span><span class="dose">2×12/cama</span><span class="why">Sobre un esglaó, puja ràpid i baixa en 3 s. Turmell i tendó d'Aquil·les forts per als salts. Descans 45 s.</span></div>
     </div>
 
     <div class="card">
-      <h3>2 · Pliometria</h3>
-      <p><b>Snap down.</b> Fases: estirat de puntetes → caiguda ràpida → frenada a mig esquat amb els peus plans i els braços enrere. Aprèn a absorbir força (glutis i quàdriceps en excèntric) en molt poc temps: és la base de tot salt. <span class="mut">Error: aterrar sorollós, amb el pes als dits o amb els genolls cap a dins.</span></p>
-      <p><b>Salt al calaix.</b> Fases: contramoviment amb els braços enrere → extensió triple (turmell, genoll i maluc a la vegada) amb els braços amunt → recollir els genolls → aterrar suau a dalt. Treballa la potència vertical del servei i dels cops alts. El calaix fa que l'impacte de la caiguda sigui petit. <span class="mut">Error: saltar i aterrar en un esquat molt profund (calaix massa alt).</span></p>
-      <p><b>Skater amb aturada.</b> Pla frontal: el glute mitjà i els adductors de la cama de fora empenyen cap al costat, i l'altra cama frena l'aterratge a una sola cama. És el desplaçament de la línia de fons i la frenada del cop obert. Aguantar 2 s obliga a estabilitzar maluc i genoll. <span class="mut">Error: el genoll de l'aterratge cau cap a dins o el tronc s'inclina massa.</span></p>
-      <p><b>Split step + primer pas.</b> El saltiró carrega les cames just quan el rival colpeja (cicle ràpid). En aterrar ample, la cama de l'altra banda empeny el terra en diagonal i el primer pas surt llarg i baix. Reaccionar a un senyal entrena el temps de reacció, no només les cames. <span class="mut">Error: saltar massa alt (es perd temps) o fer el primer pas curt i dret.</span></p>
+      <h3>5 · Core antirotació <span class="tag t-rec">8 min</span></h3>
+      <div class="ex"><span class="n">Pallof press</span><span class="dose">3×10/costat</span><span class="why">De costat a la politja o a la goma, estira els braços i aguanta 2 s sense deixar que el tronc giri. Descans 30 s.</span></div>
+      <div class="ex"><span class="n">Planxa lateral</span><span class="dose">2×30 s/costat</span><span class="why">Colze sota l'espatlla i cos en línia. Maluc amunt, sense caure. Descans 30 s.</span></div>
+      <div class="ex"><span class="n">Copenhaguen curt</span><span class="dose">2×20 s/costat</span><span class="why">Genoll de dalt recolzat al banc. Adductors forts per als canvis de direcció laterals. Descans 30 s.</span></div>
     </div>
 
     <div class="card">
-      <h3>3 · Pilota medicinal</h3>
-      <p><b>Llançament rotacional paral·lel.</b> Fases: càrrega al maluc de darrere (rotació interna del maluc) → el maluc es mou cap a la paret → giren les espatlles → els braços acaben el gest. Oblics, glutis i dorsal en cicle estirament-escurçament: és la dreta i el revés a dues mans sense raqueta. <span class="mut">Error: llançar amb els braços i el tronc girant alhora, sense separació maluc-espatlla.</span></p>
-      <p><b>Llançament rotacional amb pas.</b> Afegeix el pas d'entrada: la força entra pel peu de davant, el maluc frena i transmet la rotació cap amunt. És la seqüència real del cop: pas, gir de maluc, tronc i braços. <span class="mut">Error: fer el pas i llançar a la vegada.</span></p>
-      <p><b>Llançament per sobre del cap (servei).</b> Fases: pilota darrere el cap amb els colzes amunt i el tronc estirat enrere → pas endavant → el tronc s'avança i els braços llancen els últims. Treballa la cadena anterior (abdominals, pectoral i dorsal) com al servei i al remat, amb poc pes per no forçar l'espatlla. <span class="mut">Error: arquejar molt la lumbar o llançar només amb els braços.</span></p>
-      <p><b>Slam.</b> Extensió de tot el cos amb la pilota amunt i, després, flexió ràpida de maluc i tronc per clavar-la a terra. Potència de la cadena anterior i el gest de «pegar de dalt a baix» del remat. <span class="mut">Error: doblegar l'esquena en lloc dels malucs.</span></p>
-      <p class="mut small">Pes del baló: prou lleuger perquè surti ràpid. Si la pilota surt lenta, és massa pesada: aquí es busca velocitat, no força.</p>
+      <h3>6 · Tornada a la calma <span class="tag t-rec">5 min</span></h3>
+      <div class="ex"><span class="n">Caminar i estirar</span><span class="dose">5 min</span><span class="why">2 min caminant i respirant fondo. Després estira flexors de maluc, bessons, pectoral i la part de darrere de l'espatlla, 30 s cadascun.</span></div>
     </div>
 
-    <div class="card">
-      <h3>4 · Força de cames</h3>
-      <p><b>Esquat búlgar.</b> Força a una cama amb el maluc estable: quàdriceps i glutis de la cama de davant, i glute mitjà que evita que el genoll caigui cap a dins. És la cama que frena i empeny a cada cop. <span class="mut">Error: el pes se'n va a la cama de darrere.</span></p>
-      <p><b>Pes mort romanès.</b> Frontissa de maluc amb l'esquena neutra: isquios i glutis en excèntric. Protegeix contra les lesions d'isquio a les frenades i els esprints. <span class="mut">Error: doblegar l'esquena o baixar doblegant els genolls.</span></p>
-      <p><b>Bessons a una cama.</b> El bessó i el soli fan la major part de l'empenta en cada desplaçament curt. Pujar ràpid i baixar lent (excèntric) enforteix el tendó d'Aquil·les. <span class="mut">Error: rebotar a baix o girar el turmell cap enfora.</span></p>
-    </div>
-
-    <div class="card">
-      <h3>5 · Core antirotació</h3>
-      <p><b>Pallof press.</b> El cable estira cap al costat i el tronc no ha de girar: oblics i transvers fan de fre. Al tenis, el tronc ha de girar ràpid i també aturar el gir en acabar el cop; aquesta frenada protegeix la lumbar. <span class="mut">Error: deixar que les espatlles o el maluc girin cap a la politja.</span></p>
-      <p><b>Planxa lateral.</b> Quadrat lumbar, oblics i glute mitjà mantenint el cos en línia. Estabilitat lateral per als desplaçaments i els cops oberts. <span class="mut">Error: deixar caure el maluc.</span></p>
-      <p><b>Copenhaguen curt.</b> Adductors en isometria, amb el genoll de dalt al banc (palanca curta, més segura). Els adductors frenen cada canvi de direcció lateral i són una zona freqüent de lesió. <span class="mut">Error: girar el tronc cap a terra.</span></p>
-    </div>
-  </section>
-
-  <!-- AJUSTAR -->
-  <section id="estrategia" hidden>
-    <h2>Ajustar al <em>jugador</em></h2>
-    <div class="card hl">
-      <p>La sessió està pensada per a un nivell <b>intermedi</b>. Si el jugador està començant o ja és avançat, canvia el graó de cada bloc.</p>
-    </div>
-    <div class="card">
-      <h3>⬇️ Més fàcil (iniciació)</h3>
-      <p><b>Pliometria:</b> canvia el salt al calaix per aterratges des d'un calaix baix (3×3) i l'skater per salts laterals a dos peus (3×6). Màxim 60-80 contactes.</p>
-      <p><b>Pilota medicinal:</b> pilota de 2 kg i 2 sèries a cada exercici. Sense pas d'entrada fins que el gir de maluc surti sol.</p>
-      <p><b>Força:</b> búlgar sense pes o gambada enrere (3×8/cama).</p>
-      <p><b>Core:</b> Pallof isomètric (3×20 s/costat) i planxa lateral amb els genolls a terra.</p>
-    </div>
-    <div class="card">
-      <h3>⬆️ Més difícil (avançat)</h3>
-      <p><b>Pliometria:</b> salt al calaix sense contramoviment o des d'assegut, skater amb rebot directe (sense aturada) i split step reagint a un estímul visual. Fins a 120 contactes.</p>
-      <p><b>Pilota medicinal:</b> contrast. Fes primer 3 búlgars pesants i, sense descans, els llançaments rotacionals. Pilota de 3-4 kg al servei només si l'espatlla està bé.</p>
-      <p><b>Core:</b> Pallof amb pas lateral o amb un genoll a terra i el tronc girat.</p>
-    </div>
-    <div class="card">
-      <h3>🗓️ Quan fer-la</h3>
-      <p>Lluny dels partits: <b>mínim 48 h abans</b> d'un partit o d'un entrenament de tenis exigent, perquè els salts i els llançaments carreguen molt. El dia d'abans d'un partit, només els blocs 1 i 3 amb la meitat de sèries.</p>
-      <p>Si es fa el mateix dia que entrena tenis, primer aquesta sessió (amb les cames fresques) i el tenis a la tarda, o al revés deixant 6 h entre tots dos.</p>
-    </div>
-    <div class="card">
-      <h3>🚦 Si alguna cosa fa mal</h3>
-      <p><b class="g">0-2 sobre 10:</b> segueix normal.</p>
-      <p><b>3-4 sobre 10:</b> baixa el graó o el pes de la pilota.</p>
-      <p><b class="r">5 o més, o si fa mal l'endemà:</b> deixa aquell exercici. Vigila sobretot genoll (tendó rotulià), turmell, lumbar, espatlla i colze.</p>
-    </div>
   </section>
 </main>
 
 <footer class="wrap">Coach Huguet · actualitzat el 03/12/2026</footer>
-
-<script>
-  (function () {
-    var tabs = document.querySelectorAll('nav button');
-    function show(t) {
-      tabs.forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.t === t)); });
-      document.querySelectorAll('main section').forEach(function (s) { s.hidden = s.id !== t; });
-    }
-    tabs.forEach(function (b) {
-      b.addEventListener('click', function () {
-        show(b.dataset.t);
-        b.scrollIntoView({ inline: 'center', block: 'nearest' });
-        var nav = document.querySelector('nav');
-        if (window.scrollY > nav.offsetTop) window.scrollTo(0, nav.offsetTop);
-      });
-    });
-    var h = (location.hash || '').slice(1);
-    if (document.getElementById(h) && h !== 'perfil') show(h);
-  })();
-</script>
-<script src="comu/ninots.js?v=12"></script>
-<script src="comu/entrenar.js?v=6"></script>
 <!--BODY-END-->
 </body>
 </html>
