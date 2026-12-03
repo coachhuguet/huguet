@@ -220,6 +220,9 @@
       props: [['l', 96, 84, 140, 84, 'gr'], ['l', 96, 84, 96, 104, 'gr'], ['l', 140, 84, 140, 104, 'gr']] },
     slam: { a: { P: [80, 63], t: -90, W: [82, -2], eb: 1, F: [86, 104], kb: -1 }, b: { P: [72, 74], t: -38, W: [106, 98] },
       props: [['o', 'W', 6]] },
+    // Llançament per sobre del cap amb pas (gest de servei): pilota darrere el cap, pas endavant i la pilota surt endavant a l'alçada del cap, cap a la paret.
+    ohthrow: { a: { P: [74, 63], t: -98, W: [68, 0], eb: 1, F: [90, 104], F2: [60, 104], kb: -1 }, b: { P: [84, 64], t: -78, W: [124, 26], F: [104, 104], F2: [64, 104] },
+      props: [['o', 'W', 6], ['l', 146, -8, 146, 104, 'gr']] },
     // Llançament rotacional: la pilota surt del maluc d'un costat i acaba a l'alçada de l'espatlla de l'altre, cap a la paret.
     rotthrow: { front: 1, a: { P: [80, 66], t: -90, E: [64, 48], W: [68, 60], E2: [80, 50], W2: [68, 60], F: [64, 104], F2: [96, 104] }, b: { E: [87, 40], W: [102, 38], E2: [95, 46], W2: [102, 38] },
       props: [['o', 'W', 6], ['l', 140, -8, 140, 104, 'gr']] },

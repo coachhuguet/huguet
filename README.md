@@ -11,6 +11,7 @@ Plannings de cada cliente, uno por fichero HTML.
 | Jowni | `jowni.html` |
 | Bàrbara | `barbara.html` |
 | Toni Bolea | `toni-bolea.html` |
+| Tenista (sessió de pliometria i pilota medicinal) | `tenista.html` |
 
 Llistats gratuïts per a seguidors (no són clients): `gratis.html` (remat), `colze.html` (mal de colze) i `setmana.html` (setmana tipus: 2 partits + força).
 
