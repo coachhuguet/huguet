@@ -151,9 +151,10 @@
     // Hip thrust: la part alta de l'esquena recolzada al banc (pivot a les espatlles), peus a terra; a dalt, canyella vertical i tronc horitzontal.
     hipthrust: { a: { P: [86, 98], t: -150.3, Wr: [24, 12], eb: 1, F: [111, 103], kb: -1 }, b: { P: [90, 82], t: -180, Wr: [27, -3] },
       props: [['l', 26, 84, 58, 84, 'gr'], ['l', 30, 84, 30, 104, 'gr'], ['l', 54, 84, 54, 104, 'gr']] },
-    // Bessons a una cama: es puja sobre la punta d'un peu; l'altra cama doblegada enrere sense tocar.
-    calves1: { a: { P: [78, 59], t: -90, W: [80, 61], eb: 1, F: [78, 101], T: [89, 104], F2: [62, 76], kb: -1 }, b: { P: [80, 52], W: [82, 54], F: [80, 94], F2: [64, 69] },
-      props: [['l', 84, 104, 120, 104, 'eq']] },
+    // Bessons a una cama, de perfil sobre un esglaó: puja ràpid de puntetes, aguanta i baixa a poc a poc (3 s) fins sota l'esglaó.
+    calves1: { a: { P: [78, 54], t: -90, W: [80, 56], eb: 1, F: [78, 95], T: [90, 90], F2: [62, 72], kb: -1 },
+      seq: [{ P: [80, 42], W: [82, 44], F: [81, 83], T: [91, 90], F2: [64, 60], n: 6, h: 5 }, { P: [78, 54], W: [80, 56], F: [78, 95], T: [90, 90], F2: [62, 72], n: 24, lin: 1, h: 3 }], h0: 0,
+      props: [['l', 86, 90, 128, 90, 'gr'], ['l', 86, 90, 86, 104, 'gr'], ['l', 128, 90, 128, 104, 'gr'], ['a', 112, 70, 112, 50], ['a', 122, 50, 122, 70]], txt: [[107, 99, 'esglaó', 'middle'], [117, 44, 'ràpid · 3 s', 'middle']] },
     // Salt vertical amb aturada: contramoviment, salt i aterratge a mig esquat aguantant 2 s.
     jumpstick: { a: { P: [74, 76], t: -62, W: [60, 74], eb: 1, F: [88, 104], kb: -1 }, m: { P: [84, 46], t: -88, W: [92, -2], F: [86, 88] },
       b: { P: [76, 76], t: -64, W: [100, 58], F: [88, 104] },
@@ -198,9 +199,10 @@
       props: [] },
     copenhagen: { front: 1, a: { P: [88, 96], t: -149.9, E: [56, 103], W: [44, 103], F: [122, 100], F2: [128, 79] }, b: { P: [88, 82], t: -172.6, F: [122, 86] },
       props: [['l', 112, 82, 144, 82, 'gr'], ['l', 138, 82, 138, 104, 'gr']] },
-    // Copenhaguen curt: planxa lateral sobre el colze amb el genoll de dalt recolzat al banc; la cama de baix puja fins al banc.
-    copenshort: { front: 1, a: { P: [88, 96], t: -149.9, E: [56, 103], W: [44, 103], F: [122, 100], F2: [128, 79] }, b: { P: [88, 82], t: -172.6, F: [122, 86] },
-      props: [['l', 118, 81, 142, 81, 'gr'], ['l', 136, 81, 136, 104, 'gr']] },
+    // Copenhaguen curt, vist de davant: planxa lateral sobre el colze amb el genoll de dalt al banc; el maluc i la cama de baix pugen fins al banc.
+    copenshort: { front: 1, a: { P: [88, 96], t: -149.9, E: [56, 103], W: [44, 103], F: [130, 101], F2: [128, 79] },
+      seq: [{ P: [88, 82], t: -172.6, F: [130, 86], n: 12, h: 18 }, { P: [88, 96], t: -149.9, F: [130, 101], n: 12, h: 4 }],
+      props: [['l', 112, 81, 142, 81, 'gr'], ['l', 138, 81, 138, 104, 'gr']], txt: [[118, 70, 'genoll al banc', 'middle']] },
     // Dead bug: braç i cama contraris. El braç del darrere va enrere i la cama del davant s'estira, sense que la lumbar s'aixequi.
     deadbug: { a: { P: [96, 96], t: 180, W: [64, 63], eb: 1, W2: [64, 63], th: -90, sa: 0, F2: [117, 74] }, b: { W2: [34, 92], th: -14, sa: -6 },
       props: [] },
@@ -208,40 +210,88 @@
       props: [['o', 'W', 5]] },
     superman: { a: { P: [90, 98], t: 180, W: [26, 98], eb: 1, F: [132, 101], kb: 1 }, b: { t: 194, W: [28, 82], F: [130, 88] },
       props: [] },
-    // Vist de davant: la politja estira des del costat i les mans van endavant (es veuen curtes) sense que el tronc giri.
-    pallof: { front: 1, a: { P: [80, 62], t: -90, E: [72, 50], W: [80, 46], E2: [88, 50], W2: [80, 46], F: [72, 104], F2: [88, 104] },
-      b: { E: [76, 42], W: [80, 40], E2: [84, 42], W2: [80, 40] },
-      props: [['c', 10, 44, 'W'], ['o', 'W', 3]] },
+    // Pallof press, vist de davant (cable a l'esquerra): mans al pit, empeny endavant, aguanta 2 s sense que el tronc giri i torna.
+    // Els braços van cap a nosaltres: es veuen més curts.
+    pallof: { front: 1, a: { P: [80, 64], t: -90, E: [67, 54], W: [80, 46], E2: [93, 54], W2: [80, 46], F: [70, 104], F2: [90, 104] },
+      seq: [{ E: [78, 47], W: [80, 50], E2: [82, 47], W2: [80, 50], n: 12, h: 18 }, { E: [67, 54], W: [80, 46], E2: [93, 54], W2: [80, 46], n: 12, h: 4 }],
+      props: [['c', 10, 46, 'W'], ['o', 'W', 3], ['a', 40, 38, 24, 38]], txt: [[32, 32, 'estira', 'middle'], [122, 40, 'el tronc', 'middle'], [122, 49, 'no gira', 'middle'], [122, 62, '2 s', 'middle']] },
     woodchop: { front: 1, a: { P: [80, 64], t: -90, W: [104, 8], W2: [100, 10], eb: 1, F: [66, 104], F2: [94, 104] }, b: { W: [60, 66], W2: [64, 64] },
       props: [['c', 146, -10, 'W'], ['o', 'W', 3]] },
 
     // ── Potència i pista ──
-    boxjump: { a: { P: [52, 80], t: -48, W: [42, 74], eb: 1, F: [60, 104], kb: -1 }, m: { P: [86, 36], t: -84, W: [96, 4], F: [90, 72] }, b: { P: [106, 58], t: -66, W: [124, 44], F: [112, 82] },
-      props: [['l', 96, 84, 140, 84, 'gr'], ['l', 96, 84, 96, 104, 'gr'], ['l', 140, 84, 140, 104, 'gr']] },
-    slam: { a: { P: [80, 63], t: -90, W: [82, -2], eb: 1, F: [86, 104], kb: -1 }, b: { P: [72, 74], t: -38, W: [106, 98] },
-      props: [['o', 'W', 6]] },
-    // Llançament per sobre del cap amb pas (gest de servei): pilota darrere el cap, pas endavant i la pilota surt endavant a l'alçada del cap, cap a la paret.
-    ohthrow: { a: { P: [74, 63], t: -98, W: [68, 0], eb: 1, F: [90, 104], F2: [60, 104], kb: -1 }, b: { P: [84, 64], t: -78, W: [124, 26], F: [104, 104], F2: [64, 104] },
-      props: [['o', 'W', 6], ['l', 146, -8, 146, 104, 'gr']] },
-    // Llançament rotacional: la pilota surt del maluc d'un costat i acaba a l'alçada de l'espatlla de l'altre, cap a la paret.
-    rotthrow: { front: 1, a: { P: [80, 66], t: -90, E: [64, 48], W: [68, 60], E2: [80, 50], W2: [68, 60], F: [64, 104], F2: [96, 104] }, b: { E: [87, 40], W: [102, 38], E2: [95, 46], W2: [102, 38] },
-      props: [['o', 'W', 6], ['l', 140, -8, 140, 104, 'gr']] },
+    // Salt al calaix, de perfil: contramoviment (braços enrere), salt amb extensió completa, recollir genolls, aterrar suau a dalt i redreçar-se.
+    boxjump: { open: 1, a: { P: [50, 62], t: -90, W: [52, 64], eb: 1, F: [52, 104], T: [60, 104], kb: -1 },
+      seq: [{ P: [46, 79], t: -50, W: [30, 74], n: 10 }, { P: [58, 46], t: -82, W: [64, -2], F: [56, 98], T: [62, 104], n: 5 },
+        { P: [92, 28], t: -78, W: [104, 20], F: [100, 62], T: [107, 66], n: 7 }, { P: [116, 60], t: -58, W: [134, 52], F: [118, 80], T: [126, 80], n: 6, h: 10 },
+        { P: [118, 38], t: -90, W: [120, 40], F: [118, 80], T: [126, 80], n: 10, h: 10 }], h0: 6,
+      props: [['l', 100, 80, 144, 80, 'gr'], ['l', 100, 80, 100, 104, 'gr'], ['l', 144, 80, 144, 104, 'gr']], txt: [[122, 95, 'calaix', 'middle']] },
+    // Slam, de perfil: pilota al pit, puja de puntetes amb la pilota ben amunt, tanca el tronc i els malucs i la clava a terra davant dels peus.
+    slam: { a: { P: [80, 62], t: -90, W: [92, 46], eb: 1, F: [80, 104], T: [88, 104], kb: -1, B: [100, 98], bf: 0 },
+      seq: [{ P: [80, 56], W: [86, -4], F: [80, 98], T: [88, 104], n: 10, h: 3 },
+        { P: [74, 74], t: -40, W: [100, 76], F: [80, 104], T: [88, 104], n: 5 },
+        { bf: 1, W: [100, 84], n: 3, lin: 1, h: 8 },
+        { P: [80, 62], t: -90, W: [92, 46], bf: 0, n: 14 }], h0: 4,
+      props: [['b', 6], ['a', 112, 10, 112, 90]] },
+    // Llançament per sobre del cap (gest de servei), de perfil cap a la paret: pilota al pit, puja darrere el cap (colzes amunt, tronc enrere),
+    // pas endavant, el tronc s'avança i els braços llancen al final. La pilota va a la paret.
+    ohthrow: { a: { P: [62, 62], t: -90, W: [76, 46], eb: 1, F: [68, 104], F2: [58, 104], kb: -1, B: [146, 18], bf: 0 },
+      seq: [{ P: [60, 63], t: -99, W: [52, 10], n: 10, h: 3 },
+        { P: [70, 66], F: [90, 104], n: 7 },
+        { P: [84, 64], t: -80, W: [114, 14], F2: [66, 104], n: 5 },
+        { bf: 1, t: -74, W: [118, 26], n: 5, lin: 1, h: 6 },
+        { P: [62, 62], t: -90, W: [76, 46], F: [68, 104], F2: [58, 104], bf: 0, n: 14 }], h0: 4,
+      props: [['b', 6], ['l', 146, -8, 146, 104, 'gr'], ['a', 70, 100, 90, 100]], txt: [[143, 100, 'paret', 'end']] },
+    // Llançament rotacional paral·lel, vist de davant (paret a la dreta): càrrega a la cama de darrere amb la pilota al maluc,
+    // el maluc es mou cap a la paret abans que els braços, la pilota creua el cos de baix a dalt i surt a l'alçada del pit.
+    rotthrow: { front: 1, bh: 1, a: { P: [80, 62], t: -90, ua: 110, fa: 80, ua2: 70, fa2: 100, F: [66, 104], F2: [96, 104], B: [140, 38], bf: 0 },
+      seq: [{ P: [72, 70], t: -100, ua: 100, fa: 100, ua2: 125, fa2: 120, n: 10, h: 4 },
+        { P: [82, 70], t: -92, ua: 70, fa: 30, ua2: 100, fa2: 40, n: 5 },
+        { P: [88, 68], t: -82, ua: 5, fa: -5, ua2: 45, fa2: -20, n: 5 },
+        { bf: 1, ua: 15, fa: 10, ua2: 40, fa2: 15, n: 6, lin: 1, h: 6 },
+        { P: [80, 62], t: -90, ua: 110, fa: 80, ua2: 70, fa2: 100, bf: 0, n: 12 }], h0: 4,
+      props: [['b', 6], ['l', 146, -8, 146, 104, 'gr'], ['a', 54, 92, 104, 34]], txt: [[143, 100, 'paret', 'end'], [42, 100, 'maluc', 'middle']] },
+    // Llançament rotacional amb pas d'entrada, vist de davant: peus junts i pilota al maluc de darrere, pas cap a la paret,
+    // gir de maluc i, al final, els braços. La pilota va a la paret i torna.
+    rotstep: { front: 1, bh: 1, a: { P: [64, 62], t: -94, ua: 100, fa: 100, ua2: 125, fa2: 120, F: [56, 104], F2: [72, 104], B: [140, 38], bf: 0 },
+      seq: [{ P: [66, 70], t: -100, F2: [100, 104], n: 10, h: 2 },
+        { P: [80, 70], t: -92, ua: 70, fa: 30, ua2: 100, fa2: 40, n: 5 },
+        { P: [90, 68], t: -82, ua: 5, fa: -5, ua2: 45, fa2: -20, n: 5 },
+        { bf: 1, ua: 15, fa: 10, ua2: 40, fa2: 15, n: 6, lin: 1, h: 6 },
+        { P: [64, 62], t: -94, ua: 100, fa: 100, ua2: 125, fa2: 120, F2: [72, 104], bf: 0, n: 14 }], h0: 4,
+      props: [['b', 6], ['l', 146, -8, 146, 104, 'gr'], ['a', 74, 100, 98, 100]], txt: [[143, -2, 'paret', 'end'], [86, 94, 'pas', 'middle']] },
     chestpass: { a: { P: [78, 64], t: -88, W: [92, 40], eb: 1, F: [92, 104], F2: [64, 104], kb: -1 }, b: { t: -80, W: [116, 36] },
       props: [['o', 'W', 6]] },
-    lateralhop: { front: 1, a: { P: [58, 66], t: -90, ua: 125, fa: 110, ua2: 55, fa2: 70, F: [56, 104], F2: [70, 92] }, m: { P: [80, 52], F: [78, 92], F2: [92, 80] }, b: { P: [102, 66], F: [100, 104], F2: [114, 92] },
-      props: [['l', 76, 104, 84, 104, 'eq']] },
-    splitstep: { front: 1, a: { P: [80, 62], t: -90, ua: 115, fa: 60, ua2: 65, fa2: 120, F: [76, 104], F2: [84, 104] }, m: { P: [80, 54], F: [74, 96], F2: [86, 96] }, b: { P: [80, 72], F: [62, 104], F2: [98, 104] },
-      props: [] },
+    // Skater amb aturada, vist de davant: impuls amb la cama de fora, vol lateral i aterratge a una cama (l'altra enlaire), aguantar 2 s i tornar.
+    lateralhop: { front: 1, a: { P: [50, 64], t: -96, ua: 70, fa: 60, ua2: 40, fa2: 60, F: [46, 104], F2: [64, 92] },
+      seq: [{ P: [51, 70], n: 6 }, { P: [80, 44], t: -90, ua: 120, fa: 110, ua2: 60, fa2: 70, F: [74, 82], F2: [88, 80], n: 6 },
+        { P: [110, 64], t: -84, ua: 140, fa: 120, ua2: 110, fa2: 120, F: [96, 92], F2: [114, 104], n: 6, h: 14 },
+        { P: [109, 70], n: 6 }, { P: [80, 44], t: -90, ua: 120, fa: 110, ua2: 60, fa2: 70, F: [74, 80], F2: [88, 82], n: 6 },
+        { P: [50, 64], t: -96, ua: 70, fa: 60, ua2: 40, fa2: 60, F: [46, 104], F2: [64, 92], n: 6, h: 14 }], h0: 0,
+      props: [['a', 58, -4, 102, -4]], txt: [[80, 101, '2 s · 2 s', 'middle']] },
+    // Split step, vist de davant: posició d'espera, saltiró petit amb els peus junts i aterratge ample i baix, a punt per sortir.
+    splitstep: { front: 1, a: { P: [80, 62], t: -90, ua: 115, fa: 50, ua2: 65, fa2: 130, F: [72, 104], F2: [88, 104] },
+      seq: [{ P: [80, 52], F: [76, 94], F2: [84, 94], n: 6 }, { P: [80, 70], F: [62, 104], F2: [98, 104], n: 6, h: 14 }], h0: 8,
+      props: [], txt: [[80, -4, 'salta petit · aterra ample', 'middle']] },
+    // Split step + primer pas, vist de davant: saltiró, aterratge ample, empenta amb la cama de l'altra banda i pas llarg i baix cap al con.
+    splitgo: { front: 1, a: { P: [70, 62], t: -90, ua: 115, fa: 50, ua2: 65, fa2: 130, F: [62, 104], F2: [78, 104] },
+      seq: [{ P: [70, 52], F: [66, 94], F2: [74, 94], n: 6 }, { P: [70, 70], F: [52, 104], F2: [88, 104], n: 6, h: 4 },
+        { P: [94, 72], t: -68, ua: 135, fa: 105, ua2: 45, fa2: 75, F: [62, 104], F2: [124, 104], n: 7, h: 12 },
+        { P: [70, 70], t: -90, ua: 115, fa: 50, ua2: 65, fa2: 130, F: [52, 104], F2: [88, 104], n: 12 }], h0: 6,
+      props: [['n', 140], ['a', 92, -4, 136, -4]], txt: [[50, -4, 'senyal', 'middle']] },
     // Aterratge des de calaix baix: es baixa del calaix (no es salta amunt) i s'aterra amb els dos peus a mig esquat, genolls alineats.
     boxland: { a: { P: [46, 47], t: -90, W: [50, 50], eb: 1, F: [46, 89], kb: -1 }, m: { P: [64, 44], t: -86, W: [74, 46], F: [66, 85] },
       b: { P: [80, 78], t: -64, W: [100, 64], F: [94, 104] },
       props: [['l', 28, 90, 58, 90, 'gr'], ['l', 28, 90, 28, 104, 'gr'], ['l', 58, 90, 58, 104, 'gr']] },
-    // Saltirons de turmell: cames gairebé rectes, el rebot surt del turmell i es cau de puntetes.
-    pogo: { a: { P: [80, 58], t: -90, W: [82, 59], eb: 1, F: [80, 100], T: [88, 104], kb: -1 }, b: { P: [80, 50], W: [82, 51], F: [80, 92], T: [88, 96] },
-      props: [] },
-    // Snap down: de puntetes i braços amunt, cau ràpid a mig esquat amb els peus plans i els braços enrere.
-    snapdown: { a: { P: [80, 57], t: -90, W: [88, -5], eb: 1, F: [80, 98], T: [88, 104], kb: -1 }, b: { P: [72, 80], t: -65, W: [74, 74], F: [84, 103], T: [92, 104] },
-      props: [] },
+    // Pogos, de perfil: el rebot surt del turmell (genoll gairebé recte), contacte curt de puntetes i dos rebots seguits.
+    pogo: { open: 1, a: { P: [80, 60], t: -90, W: [86, 60], eb: 1, F: [80, 100], T: [88, 104], kb: -1 },
+      seq: [{ P: [80, 44], W: [86, 42], F: [80, 85], T: [88, 88], n: 6 }, { P: [80, 60], W: [86, 60], F: [80, 100], T: [88, 104], n: 6 },
+        { P: [80, 44], W: [86, 42], F: [80, 85], T: [88, 88], n: 6 }, { P: [80, 60], W: [86, 60], F: [80, 100], T: [88, 104], n: 6 },
+        { P: [80, 44], W: [86, 42], F: [80, 85], T: [88, 88], n: 6 }, { P: [80, 60], W: [86, 60], F: [80, 100], T: [88, 104], n: 6 }], h0: 10,
+      props: [['a', 112, 86, 112, 58]], txt: [[118, 70, 'turmell'], [118, 79, 'contacte curt']] },
+    // Snap down, de perfil: de puntetes amb els braços amunt, caiguda ràpida a mig esquat (peus plans, braços enrere) i aguantar 2 s.
+    snapdown: { a: { P: [80, 57], t: -90, W: [86, -4], eb: 1, F: [80, 98], T: [88, 104], kb: -1 },
+      seq: [{ P: [74, 78], t: -62, W: [56, 74], F: [82, 104], T: [91, 104], n: 5, h: 16 }], h0: 10,
+      props: [['a', 120, 30, 120, 76]], txt: [[124, 56, 'cau'], [124, 66, 'i frena'], [124, 86, '2 s']] },
     // Corda, vist de davant: salts baixos amb els peus junts i les mans a l'alçada del maluc.
     rope: { front: 1, a: { P: [80, 62], t: -90, ua: 110, fa: 160, ua2: 70, fa2: 20, F: [77, 104], F2: [83, 104] }, b: { P: [80, 56], F: [77, 98], F2: [83, 98] },
       props: [['m', 80, 106, 'W'], ['m', 80, 106, 'W2']] },
@@ -255,6 +305,13 @@
     // Gambada lateral, vist de davant: peus junts, pas al costat i assegut sobre aquesta cama; l'altra queda estirada.
     latlunge: { front: 1, a: { P: [80, 62], t: -90, E: [70, 52], W: [78, 44], E2: [90, 52], W2: [82, 44], F: [75, 104], F2: [85, 104] },
       b: { P: [66, 80], t: -82, E: [58, 70], W: [68, 62], E2: [80, 68], W2: [72, 62], F: [54, 104], F2: [106, 104] },
+      props: [] },
+    // Gambada lateral amb rotació, vist de davant: pas al costat, la cama del pas es doblega (genoll sobre el peu), l'altra estirada,
+    // i el tronc gira cap a la cama doblegada (les dues mans hi van). Després a l'altra banda.
+    latlungerot: { front: 1, a: { P: [80, 62], t: -90, ua: 100, fa: 90, ua2: 80, fa2: 90, F: [74, 104], F2: [86, 104] },
+      seq: [{ P: [64, 78], t: -100, ua: 100, fa: 102, ua2: 128, fa2: 118, F: [48, 104], F2: [100, 104], n: 14, h: 10 },
+        { P: [80, 62], t: -90, ua: 100, fa: 90, ua2: 80, fa2: 90, F: [74, 104], F2: [86, 104], n: 12, h: 4 },
+        { P: [96, 78], t: -80, ua: 52, fa: 62, ua2: 80, fa2: 78, F: [60, 104], F2: [112, 104], n: 14, h: 10 }], h0: 4,
       props: [] },
     // Salts laterals baixos a dos peus, vist de davant: peus junts, salt curt per sobre d'una línia i aterratge suau.
     lathop2: { front: 1, a: { P: [66, 62], t: -90, ua: 110, fa: 70, ua2: 70, fa2: 110, F: [62, 104], F2: [70, 104] }, m: { P: [80, 50], F: [76, 92], F2: [84, 92] },
@@ -286,7 +343,7 @@
     var r = {};
     for (var key in a) {
       var v = a[key], w = key in b ? b[key] : v;
-      r[key] = Array.isArray(v) ? [v[0] + (w[0] - v[0]) * k, v[1] + (w[1] - v[1]) * k] : (typeof v === 'number' ? v + (w - v) * k : v);
+      r[key] = Array.isArray(v) ? v.map(function (x, i) { return x + (w[i] - x) * k; }) : (typeof v === 'number' ? v + (w - v) * k : v);
     }
     return r;
   }
@@ -316,6 +373,11 @@
     segs.push([def.front ? 'Q1' : 'P', 'K'], ['K', 'F']);
     if (p.F2) { k = p.K2 ? [p.K2, p.F2] : ik(hp2, p.F2, L.th, L.sh, def.front ? -1 : (p.kb || -1)); g.K2 = k[0]; g.F2 = k[1]; segs.push([def.front ? 'Q2' : 'P', 'K2'], ['K2', 'F2']); }
     if (p.T) { g.T = p.T; segs.push(['F', 'T']); }
+    // Pilota: a la mà (o entre les dues mans si def.bh) i, amb bf, vola cap al punt B.
+    if (p.B) {
+      var hd = def.bh && g.W2 ? [(g.W[0] + g.W2[0]) / 2, (g.W[1] + g.W2[1]) / 2] : g.W, bf = p.bf || 0;
+      g.BL = [hd[0] + (p.B[0] - hd[0]) * bf, hd[1] + (p.B[1] - hd[1]) * bf];
+    }
     return { g: g, segs: segs };
   }
   // Figura completa: membres amb gruix (cuixa > canyella, braç > avantbraç), tronc, coll, cap, mans i peus.
@@ -341,34 +403,45 @@
     out.push(L2('th' + b2, g.K2 ? hp2 : sh(hp2), K2), L2('sh' + b2, K2, F2), L2(k + b2, f2[0], f2[1]));
     // Braç 2 (darrere).
     var E2 = g.E2 || sh(g.E), W2 = g.W2 || sh(g.W);
-    out.push(L2('ua' + b2, g.E2 ? sh2 : sh(sh2), E2), L2('fa' + b2, E2, W2), { e: 'circle', c: 'hn' + b2, r: 2.4, v: W2 });
+    out.push(L2('ua' + b2, g.E2 ? sh2 : sh(sh2), E2), L2('fa' + b2, E2, W2), { e: 'circle', c: 'hn' + b2, v: [W2[0], W2[1], 2.4] });
     // Tronc, malucs i espatlles (de davant), coll i cap.
     var mid = [g.P[0] + (g.N[0] - g.P[0]) * .15, g.P[1] + (g.N[1] - g.P[1]) * .15];
     out.push(L2('pv', g.P, mid));
     out.push(L2('tor', mid, g.N));
     if (front) out.push(L2('shl', g.S1, g.S2), L2('hpl', g.Q1, g.Q2)); else out.push(L2('shl', g.N, g.N), L2('hpl', g.P, g.P));
     out.push(L2('nk', g.N, [g.N[0] + (g.H[0] - g.N[0]) * .5, g.N[1] + (g.H[1] - g.N[1]) * .5]));
-    out.push({ e: 'circle', c: 'hd', r: 6.2, v: g.H });
+    out.push({ e: 'circle', c: 'hd', v: [g.H[0], g.H[1], 6.2] });
     // Cama 1 i braç 1 (davant).
     var f1 = foot(g.K, g.F, g.T, face, front, -1);
     out.push(L2('th', hp1, g.K), L2('sh', g.K, g.F), L2(k, f1[0], f1[1]));
-    out.push(L2('ua', sh1, g.E), L2('fa', g.E, g.W), { e: 'circle', c: 'hn', r: 2.4, v: g.W });
+    out.push(L2('ua', sh1, g.E), L2('fa', g.E, g.W), { e: 'circle', c: 'hn', v: [g.W[0], g.W[1], 2.4] });
     def.props.forEach(function (pr) {
       if (pr[0] === 'l') out.push({ e: 'line', c: pr[5], v: pr.slice(1, 5) });
-      else if (pr[0] === 'o') out.push({ e: 'circle', c: 'eqc', r: pr[2], v: [g[pr[1]][0], g[pr[1]][1]] });
+      else if (pr[0] === 'o') out.push({ e: 'circle', c: 'eqc', v: [g[pr[1]][0], g[pr[1]][1], pr[2]] });
       else if (pr[0] === 'd') { var w = g[pr[1]]; out.push({ e: 'line', c: 'db', v: [w[0] - 5, w[1], w[0] + 5, w[1]] }); }
-      else if (pr[0] === 'c') out.push({ e: 'line', c: 'cab', v: [pr[1], pr[2], g[pr[3]][0], g[pr[3]][1]] }, { e: 'circle', c: 'eqc', r: 3, v: [pr[1], pr[2]] });
+      else if (pr[0] === 'c') out.push({ e: 'line', c: 'cab', v: [pr[1], pr[2], g[pr[3]][0], g[pr[3]][1]] }, { e: 'circle', c: 'eqc', v: [pr[1], pr[2], 3] });
       else if (pr[0] === 'm') out.push({ e: 'line', c: 'eq', v: [pr[1], pr[2], g[pr[3]][0], g[pr[3]][1]] });
-      else if (pr[0] === 'k') out.push({ e: 'circle', c: pr[4] || 'gr', r: pr[3], v: [pr[1], pr[2]] });
+      else if (pr[0] === 'k') out.push({ e: 'circle', c: pr[4] || 'gr', v: [pr[1], pr[2], pr[3]] });
+      else if (pr[0] === 'b') out.push({ e: 'circle', c: 'eqc', v: [g.BL[0], g.BL[1], pr[1]] });
+      else if (pr[0] === 'a') {
+        // Fletxa de direcció (fixa): de (x1,y1) a (x2,y2).
+        var ax = pr[3] - pr[1], ay = pr[4] - pr[2], al = Math.hypot(ax, ay) || 1; ax /= al; ay /= al;
+        out.push({ e: 'line', c: 'arw', v: pr.slice(1, 5) },
+          { e: 'line', c: 'arw arh', v: [pr[3], pr[4], pr[3] - 5 * ax + 3.5 * ay, pr[4] - 5 * ay - 3.5 * ax] },
+          { e: 'line', c: 'arw arh', v: [pr[3], pr[4], pr[3] - 5 * ax - 3.5 * ay, pr[4] - 5 * ay + 3.5 * ax] });
+      }
+      else if (pr[0] === 'n') out.push({ e: 'line', c: 'cone', v: [pr[1] - 3.5, 104, pr[1], 97] }, { e: 'line', c: 'cone', v: [pr[1], 97, pr[1] + 3.5, 104] });
       else if (pr[0] === 'p') { var f = g[pr[1]]; out.push({ e: 'line', c: 'eq', v: [f[0] - pr[2], f[1] - pr[3], f[0] + pr[2], f[1] + pr[3]] }); }
     });
     return out;
   }
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var attrs = { line: ['x1', 'y1', 'x2', 'y2'], circle: ['cx', 'cy'] }, cache = {}, N = 24;
+  var attrs = { line: ['x1', 'y1', 'x2', 'y2'], circle: ['cx', 'cy', 'r'] }, cache = {}, N = 24, SEG = 14, MS = 62;
   function framesOf(key) {
     if (cache[key]) return cache[key];
-    var def = F[key], A = def.a, B = mix(A, def.b, 1), M = def.m ? mix(A, def.m, 1) : null, fr = [];
+    var def = F[key];
+    if (def.seq) return (cache[key] = seqFrames(def));
+    var A = def.a, B = mix(A, def.b, 1), M = def.m ? mix(A, def.m, 1) : null, fr = [];
     // Cap on mira la figura: def.face o, si no, cap on surt el genoll quan més doblegat està.
     var face = def.face, best = 0;
     if (!face) [A, B].concat(M ? [M] : []).forEach(function (p) {
@@ -383,21 +456,47 @@
     }
     return (cache[key] = fr);
   }
+  // Seqüència de fases: def.a i després def.seq = [fase, ...]; cada fase només diu el que canvia respecte de l'anterior.
+  // n = fotogrames per arribar-hi (14 per defecte), h = fotogrames aguantant la posició. Acaba tornant a l'inici.
+  // Es reprodueix sempre endavant (no d'anada i tornada), a 62 ms per fotograma.
+  function seqFrames(def) {
+    var P = [def.a], fr = [], face = def.face, best = 0;
+    def.seq.forEach(function (q) { P.push(mix(P[P.length - 1], q, 1)); });
+    if (!def.open) P.push(mix(def.a, def.a, 1));
+    if (!face) P.forEach(function (p) {
+      var q = solve(def, p).g, o = q.K[0] - (q.P[0] + q.F[0]) / 2;
+      if (Math.abs(o) > Math.abs(best)) best = o;
+    });
+    face = face || (best < -1 ? -1 : 1);
+    function push(p) { var sv = solve(def, p); sv.face = face; fr.push(shapes(def, sv)); }
+    for (var i = 1; i < P.length; i++) {
+      var q = def.seq[i - 1] || {}, n = q.n || def.n || SEG, lin = q.lin;
+      for (var j = 0; j < n; j++) { var u = j / n; push(mix(P[i - 1], P[i], lin ? u : (1 - Math.cos(Math.PI * u)) / 2)); }
+      for (j = 0; j < (q.h || 0); j++) push(P[i]);
+    }
+    for (j = 0; j < (def.h0 || 6); j++) fr.push(fr[0]);
+    fr.seq = 1;
+    return fr;
+  }
   function el(sh, extra) {
     var a = attrs[sh.e].map(function (at, i) { return at + '="' + sh.v[i].toFixed(1) + '"'; }).join(' ');
-    return '<' + sh.e + ' class="' + (sh.c + extra).trim() + '" ' + a + (sh.r ? ' r="' + sh.r + '"' : '') + '/>';
+    return '<' + sh.e + ' class="' + (sh.c + extra).trim() + '" ' + a + '/>';
   }
   if (!document.getElementById('ninots-css')) document.head.insertAdjacentHTML('beforeend', '<style id="ninots-css">' +
     '.fig .th{stroke-width:7.5}.fig .sh{stroke-width:5.6}.fig .ft{stroke-width:3.6}.fig .ua{stroke-width:5.4}.fig .fa{stroke-width:4.4}' +
     '.fig .tor{stroke-width:12}.fig .pv{stroke-width:10}.fig .shl{stroke-width:7}.fig .hpl{stroke-width:8}.fig .nk{stroke-width:4.5}' +
     '.fig .hn{fill:var(--ink);stroke-width:0}.fig .bk{stroke:#7d8d9a}.fig .hn.bk{fill:#7d8d9a}' +
-    '.fig .eq,.fig .db,.fig .eqc,.fig .cab{stroke-linecap:round}</style>');
+    '.fig .eq,.fig .db,.fig .eqc,.fig .cab{stroke-linecap:round}' +
+    '.fig .arw{stroke:var(--amber,#f2b33f);stroke-width:1.6;stroke-dasharray:3 2.5}.fig .arh{stroke-dasharray:none}.fig .cone{stroke:var(--amber,#f2b33f);stroke-width:2.2}' +
+    '.fig .lbl{fill:var(--mut,#93a8b5);font:600 7px/1 var(--body,sans-serif);letter-spacing:.06em;text-transform:uppercase}</style>');
   var label = document.documentElement.lang === 'es' ? 'Dibujo del ejercicio' : 'Dibuix de l\'exercici';
   function svg(key) {
     if (!F[key]) return '';
     var fr = framesOf(key), html = '<svg class="fig" data-k="' + key + '" viewBox="0 -12 160 122" role="img" aria-label="' + label + '"><line class="gr" x1="6" y1="' + G + '" x2="154" y2="' + G + '"/>';
+    var last = fr.seq ? fr[Math.floor(fr.length / 2)] : fr[N];
     if (still) fr[0].forEach(function (sh) { html += el(sh, ' far'); });
-    (still ? fr[N] : fr[0]).forEach(function (sh) { html += el(sh, ''); });
+    (still ? last : fr[0]).forEach(function (sh) { html += el(sh, ''); });
+    (F[key].txt || []).forEach(function (t) { html += '<text class="lbl" x="' + t[0] + '" y="' + t[1] + '"' + (t[3] ? ' text-anchor="' + t[3] + '"' : '') + '>' + t[2] + '</text>'; });
     return html + '</svg>';
   }
   // Moviment: anada i tornada suau cada 3,2 s, només als dibuixos visibles.
@@ -405,10 +504,12 @@
     var u = (now % 3200) / 1600, k = (1 - Math.cos(Math.PI * (u > 1 ? 2 - u : u))) / 2, x = k * N, i = Math.min(Math.floor(x), N - 1), w = x - i;
     document.querySelectorAll('svg.fig[data-k]').forEach(function (s) {
       if (!s.getClientRects().length) return;
-      var fr = framesOf(s.dataset.k), kids = s.children;
-      fr[i].forEach(function (sh, si) {
-        var n2 = fr[i + 1][si], node = kids[si + 1];
-        attrs[sh.e].forEach(function (at, ai) { node.setAttribute(at, (sh.v[ai] + (n2.v[ai] - sh.v[ai]) * w).toFixed(1)); });
+      var fr = framesOf(s.dataset.k), kids = s.children, a = i, ww = w;
+      if (fr.seq) { var x2 = (now / MS) % fr.length; a = Math.floor(x2); ww = x2 - a; }
+      var f1 = fr[a], f2 = fr.seq ? fr[(a + 1) % fr.length] : fr[a + 1];
+      f1.forEach(function (sh, si) {
+        var n2 = f2[si], node = kids[si + 1];
+        attrs[sh.e].forEach(function (at, ai) { node.setAttribute(at, (sh.v[ai] + (n2.v[ai] - sh.v[ai]) * ww).toFixed(1)); });
       });
     });
     requestAnimationFrame(tick);
