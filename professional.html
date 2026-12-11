@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070d12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Coach Huguet">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="app/professional.webmanifest">
+<link rel="icon" href="app/icon-192.png?v=2" sizes="192x192">
+<link rel="apple-touch-icon" href="app/apple-touch-icon.png?v=2">
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');</script>
+</head>
+<body>
+<!--BODY-START-->
+<!--
+  JUGADOR PROFESSIONAL DE PÀDEL · Coach Huguet
+  Setmana amb partit en diumenge: Dt força màxima, Dc transferència (contrast), Dj força màxima + transferència (complex unilateral).
+  Material: barra olímpica, Smith, 2 politges, pilotes medicinals, caixons, anelles i landmine.
+  Sense ninots (moviments massa complexos), com va demanar l'Adrià.
+-->
+<title>Coach Huguet · Jugador professional</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="comu/coach.css?v=4">
+<style>
+  /* Sessions: exercicis numerats dins de cada bloc, com a #entreno */
+  .ses .card { counter-reset: ex; }
+  .ses .card:not(.hl) .ex { grid-template-columns: 32px minmax(0,1fr) auto; counter-increment: ex; }
+  .ses .card:not(.hl) .ex::before {
+    content: counter(ex); grid-row: 1 / span 2; align-self: start; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
+    font: 700 15px/1 var(--display); color: #04140b; background: var(--grad);
+  }
+  .ses .card:not(.hl) .ex .why { grid-column: 2 / -1; }
+  .ses .card:not(.hl) h3 { font-size: 22px; }
+  .ses .card:not(.hl) { border-top: 3px solid transparent; background: linear-gradient(#121d26, #121d26) padding-box, linear-gradient(90deg, var(--green), var(--blue)) border-box; border-left-color: var(--line); border-right-color: var(--line); border-bottom-color: var(--line); }
+  .flow { margin: 4px 0 6px; padding: 10px 12px; border-radius: 12px; background: rgba(63,182,242,.08); border: 1px solid rgba(63,182,242,.22); font-size: 14px; }
+  .flow b { color: var(--blue); }
+  .ord { counter-reset: o; list-style: none; padding: 0; margin: 0; }
+  .ord li { counter-increment: o; display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .ord li:last-child { border-bottom: 0; }
+  .ord li::before { content: counter(o); width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; font: 700 14px/1 var(--display); color: #04140b; background: var(--grad); }
+  .ord li span { color: var(--mut); font-size: 14px; display: block; }
+</style>
+
+<header>
+  <div class="wrap">
+    <div class="brand">Coach <span>Huguet</span> · Pàdel</div>
+    <h1><em>Jugador professional</em></h1>
+    <p class="quote">"Primer construïm la força. Després la portem a la pista."</p>
+    <div class="pills">
+      <span class="pill p-green">🏋️ Força màxima</span>
+      <span class="pill p-blue">⚡ Transferència al pàdel</span>
+      <span class="pill p-red">🎾 3 sessions + partit</span>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Seccions">
+  <div class="in" role="tablist">
+    <button role="tab" data-t="setmana" aria-selected="true">Setmana</button>
+    <button role="tab" data-t="dt" aria-selected="false">Dt · Força</button>
+    <button role="tab" data-t="dc" aria-selected="false">Dc · Transferència</button>
+    <button role="tab" data-t="dj" aria-selected="false">Dj · Força + transf.</button>
+    <button role="tab" data-t="ordre" aria-selected="false">Per què aquest ordre</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- SETMANA -->
+  <section id="setmana">
+    <h2>La teva <em>setmana</em></h2>
+    <div class="card hl">
+      <p>🏋️ <b>Dies de força màxima:</b> poques repeticions i molt pes (85-90 % del teu màxim). Fan pujar el sostre de força.</p>
+      <p>⚡ <b>Dies de transferència:</b> convertim aquesta força en gestos de pàdel. Una sèrie pesada i, després de la pausa, el salt o el llançament del mateix moviment (contrast).</p>
+      <p>🧠 Cada dia de transferència fa servir <b>els mateixos moviments</b> que el dia de força. Tots els dies hi ha <b>tren inferior i superior</b>.</p>
+    </div>
+    <div class="card">
+      <h3>🗓️ Setmana tipus (partit en diumenge)</h3>
+      <div class="day"><span class="d">Dl</span><span>Recuperació: mobilitat, prevenció i 20-30 min d'aeròbic suau <span class="tag t-rec">Suau</span></span></div>
+      <div class="day"><span class="d">Dt</span><span><b>Força màxima A</b> + pista intensa <span class="tag t-box">Alta</span></span></div>
+      <div class="day"><span class="d">Dc</span><span><b>Transferència A</b> (contrast) + pista tàctica o partit d'entrenament <span class="tag t-cardio">Mitjana-alta</span></span></div>
+      <div class="day"><span class="d">Dj</span><span><b>Força màxima B + transferència</b>, curta (45 min) + pista curta <span class="tag t-box">Alta i curta</span></span></div>
+      <div class="day"><span class="d">Dv</span><span>Prevenció (espatlla, colze, bessons) i core + pista tècnica <span class="tag t-rec">Suau</span></span></div>
+      <div class="day"><span class="d">Ds</span><span>Activació de 15-20 min (reacció i 2-3 salts) + peloteig curt <span class="tag t-gym">Activació</span></span></div>
+      <div class="day"><span class="d">Dg</span><span><b>Partit</b> <span class="tag t-pista">Pista</span></span></div>
+      <p class="small mut" style="margin-top:10px">L'últim dia dur és el dijous, 72 h abans del partit. Si el partit és en dissabte, tot passa un dia enrere.</p>
+    </div>
+    <div class="card">
+      <h3>🏆 Setmana de torneig (dj a dg)</h3>
+      <div class="day"><span class="d">Dl</span><span>Microdosi de força, 20-25 min: esquat 3 × 2 al 85 % + 3 salts al caixó, i dominada pesada × 2 + 3 llançaments per sobre del cap <span class="tag t-gym">Curta</span></span></div>
+      <div class="day"><span class="d">Dt</span><span>Microdosi de transferència, 20 min: contrast curt + reacció amb pilota <span class="tag t-gym">Curta</span></span></div>
+      <div class="day"><span class="d">Dc</span><span>Activació i viatge <span class="tag t-rec">Suau</span></span></div>
+      <div class="day"><span class="d">Dj-Dg</span><span>Torneig: activació abans de cada partit i recuperació <span class="tag t-pista">Pista</span></span></div>
+      <p class="small mut" style="margin-top:10px">Volum entre un 30 i un 50 % més baix, mateixa intensitat.</p>
+    </div>
+    <div class="card">
+      <h3>📈 Bloc de 4 setmanes</h3>
+      <div class="phase" style="margin-bottom:0">
+        <div><div class="w">Set 1-2</div><div class="t">Més força</div><p class="mut small" style="margin:6px 0 0">Pes a l'alça als dies de força màxima.</p></div>
+        <div><div class="w">Set 3</div><div class="t">Més transferència</div><p class="mut small" style="margin:6px 0 0">Una ronda més de contrast i de llançaments.</p></div>
+      </div>
+      <p class="small" style="margin-top:12px">Setmana 4: <b>descàrrega</b> (un 30-40 % menys de sèries, mateix pes), o coincideix amb un torneig.</p>
+    </div>
+    <div class="card">
+      <h3>🚦 Abans de cada sessió</h3>
+      <p><b>CMJ de control:</b> 3 salts amb les mans a la cintura, apunta el millor.</p>
+      <p>🟢 Igual o millor que la teva mitjana: sessió prevista.<br>🟡 Fins a un 10 % pitjor: mateix pes, una sèrie menys a cada exercici.<br>🔴 Més d'un 10 % pitjor, mal dormit o dolor: només la part de prevenció i core.</p>
+      <p class="small mut">En acabar, apunta l'esforç de la sessió del 0 al 10.</p>
+    </div>
+    <div class="card">
+      <h3>🏋️ Quin pes faig servir?</h3>
+      <p>Els percentatges són del teu <b>1RM</b> (el màxim que pots aixecar una vegada). Si no el saps: el <b>85 %</b> és el pes amb què podries fer 5-6 repeticions, i en fas 3. El <b>30 %</b> és un pes que pots moure molt ràpid.</p>
+      <p class="small mut">Mai a la fallada. Si la barra va més lenta que la primera repetició, la sèrie s'acaba.</p>
+    </div>
+  </section>
+
+  <!-- DIMARTS -->
+  <section id="dt" class="ses" hidden>
+    <h2>Dimarts · <em>Força màxima A</em></h2>
+    <div class="card hl">
+      <p>⏱️ <b>70 min</b> · Intensitat alta · 5 dies abans del partit.</p>
+      <p class="small">Ordre: primer el que és ràpid (salts i llançaments), després el pesat, i el core i la prevenció al final.</p>
+    </div>
+
+    <div class="card">
+      <h3>1 · Escalfament <span class="tag t-rec">10 min</span></h3>
+      <div class="ex"><span class="n">Mobilitat de maluc, turmell i esquena</span><span class="dose">4 min</span><span class="why">Gambada amb gir del tronc, turmell a la paret i rotacions d'esquena a quatre grapes.</span></div>
+      <div class="ex"><span class="n">Monster walk a la politja</span><span class="dose">2×8/costat</span><span class="why">Politja baixa al turmell. Passos laterals sense que el genoll se'n vagi cap a dins. Activa el glutí.</span></div>
+      <div class="ex"><span class="n">Pogos</span><span class="dose">2×10</span><span class="why">Saltirons de turmell, cames gairebé rectes i rebot ràpid.</span></div>
+      <div class="ex"><span class="n">Split step</span><span class="dose">3</span><span class="why">Split step i primer pas explosiu. Ja estàs a punt.</span></div>
+    </div>
+
+    <div class="card">
+      <h3>2 · Salts i llançaments <span class="tag t-rec">10 min</span></h3>
+      <div class="ex"><span class="n">CMJ de control</span><span class="dose">3</span><span class="why">Mans a la cintura, salta al màxim. Apunta el millor salt i mira el semàfor de la pestanya Setmana.</span></div>
+      <div class="ex"><span class="n">Salt al caixó</span><span class="dose">4×3</span><span class="why">Caixó de 50-70 cm. Salta al màxim, aterra suau i baixa caminant. Descans 90 s.</span></div>
+      <div class="ex"><span class="n">Llançament de pit a la paret</span><span class="dose">3×4</span><span class="why">Pilota medicinal de 3-5 kg. Llança-la tan ràpid com puguis i reculla-la. Descans 60 s.</span></div>
+    </div>
+
+    <div class="card">
+      <h3>3 · Força màxima de cames + estirar <span class="tag t-rec">20 min</span></h3>
+      <p class="flow"><b>Parella:</b> fes una sèrie d'esquat, descansa 90 s, fes una sèrie de dominades, descansa 90 s i torna a l'esquat.</p>
+      <div class="ex"><span class="n">Esquat amb barra olímpica</span><span class="dose">5×3</span><span class="why">85-90 % del 1RM. Baixa controlat fins que la cuixa quedi paral·lela i puja tan ràpid com puguis. Et queden 1-2 repeticions a la recambra.</span></div>
+      <div class="ex"><span class="n">Dominades llastrades</span><span class="dose">5×3-4</span><span class="why">A la barra o a les anelles, amb un disc penjat. Pit cap a la barra i baixa a braços estirats.</span></div>
+    </div>
+
+    <div class="card">
+      <h3>4 · Força màxima d'empènyer + maluc <span class="tag t-rec">15 min</span></h3>
+      <p class="flow"><b>Parella:</b> una sèrie de press de banca, 90 s, una sèrie de pes mort romanès, 90 s.</p>
+      <div class="ex"><span class="n">Press de banca amb barra</span><span class="dose">4×3-4</span><span class="why">85 % del 1RM. Omòplats junts, baixa la barra al pit i empeny explosiu.</span></div>
+      <div class="ex"><span class="n">Pes mort romanès amb barra</span><span class="dose">4×5</span><span class="why">Maluc enrere, esquena recta i barra enganxada a les cames. Baixa fins a sota el genoll. Et queden 2 repeticions.</span></div>
+    </div>
+
+    <div class="card">
+      <h3>5 · Core i estabilitat <span class="tag t-rec">8 min</span></h3>
+      <div class="ex"><span class="n">Landmine antirotació (rainbow)</span><span class="dose">3×6/costat</span><span class="why">Braços estirats amb la barra a dalt. Porta-la a un costat i a l'altre lentament. Els malucs no giren: treballa el tronc.</span></div>
+      <div class="ex"><span class="n">Pallof press a la politja</span><span class="dose">3×8/costat</span><span class="why">De costat a la politja, estira els braços i aguanta 2 s sense que el tronc giri. Descans 30 s.</span></div>
+    </div>
+
+    <div class="card">
+      <h3>6 · Prevenció <span class="tag t-rec">8 min</span></h3>
+      <div class="ex"><span class="n">Nòrdic</span><span class="dose">3×4</span><span class="why">De genolls amb els talons subjectes. Deixa't caure endavant tan lent com puguis. Protegeix els isquios a les arrencades.</span></div>
+      <div class="ex"><span class="n">Rotació externa a 90° a la politja</span><span class="dose">2×12</span><span class="why">Colze a l'alçada de l'espatlla, gira la mà cap amunt. Pes lleuger. Protegeix l'espatlla al remat.</span></div>
+      <div class="ex"><span class="n">Bessons a una cama a la Smith</span><span class="dose">3×8/cama</span><span class="why">Puja explosiu i baixa en 3 s.</span></div>
+    </div>
+  </section>
+
+  <!-- DIMECRES -->
+  <section id="dc" class="ses" hidden>
+    <h2>Dimecres · <em>Transferència A</em></h2>
+    <div class="card hl">
+      <p>⏱️ <b>70 min</b> · Intensitat mitjana-alta · 4 dies abans del partit.</p>
+      <p class="small">Fem servir el pes del dimarts per fer el gest de pàdel més ràpid. La clau és <b>descansar del tot</b>: si el salt o el llançament surten pitjor, s'atura la sèrie.</p>
+    </div>
+
+    <div class="card">
+      <h3>1 · Escalfament <span class="tag t-rec">10 min</span></h3>
+      <div class="ex"><span class="n">Mobilitat de maluc, turmell i esquena</span><span class="dose">4 min</span><span class="why">La mateixa del dimarts.</span></div>
+      <div class="ex"><span class="n">Pogos</span><span class="dose">2×10</span><span class="why">Rebot ràpid de turmell.</span></div>
+      <div class="ex"><span class="n">Split step reactiu</span><span class="dose">2×5</span><span class="why">Un company t'assenyala la direcció just quan aterres i fas el primer pas.</span></div>
+    </div>
+
+    <div class="card">
+      <h3>2 · Agilitat reactiva <span class="tag t-rec">6 min</span></h3>
+      <div class="ex"><span class="n">Reacció a senyal o a pilota</span><span class="dose">3×6</span><span class="why">Accions de 2-4 s: el company llança o assenyala i tu arrenques, frenes i tornes al centre. A tota velocitat. Descans 60 s entre sèries.</span></div>
+      <div class="ex"><span class="n">CMJ de control</span><span class="dose">3</span><span class="why">Apunta el millor. El faràs servir per saber si el contrast funciona.</span></div>
+    </div>
+
+    <div class="card">
+      <h3>3 · Contrast de cames <span class="tag t-rec">16 min</span></h3>
+      <p class="flow"><b>3 rondes.</b> Fes els 4 exercicis seguits, amb només el temps de canviar d'un a l'altre. Entre rondes, descansa 4 min.</p>
+      <div class="ex"><span class="n">Esquat amb barra olímpica</span><span class="dose">2</span><span class="why">85 % del 1RM. Puja tan ràpid com puguis. Desperta el sistema nerviós per als salts.</span></div>
+      <div class="ex"><span class="n">Salt al caixó</span><span class="dose">3</span><span class="why">Màxima alçada, aterra suau.</span></div>
+      <div class="ex"><span class="n">Salt amb barra a la Smith</span><span class="dose">4</span><span class="why">30 % del 1RM d'esquat. Baixa a mig esquat i salta. Aterra amb els genolls flexionats.</span></div>
+      <div class="ex"><span class="n">Salt de remat</span><span class="dose">3</span><span class="why">Pas enrere, salt amb el braç de remat a dalt i aterra en equilibri. El gest de la pista.</span></div>
+    </div>
+
+    <div class="card">
+      <h3>4 · Contrast de remat (tren superior) <span class="tag t-rec">10 min</span></h3>
+      <p class="flow"><b>3 rondes.</b> Dominades i, després de 3 min, els llançaments. Torna a començar després d'1 min.</p>
+      <div class="ex"><span class="n">Dominada llastrada</span><span class="dose">2</span><span class="why">Pes del dimarts, pujada explosiva.</span></div>
+      <div class="ex"><span class="n">Llançament per sobre del cap</span><span class="dose">4</span><span class="why">Pilota de 2-3 kg. Pas endavant i llança-la contra terra o paret amb tot el cos, com un remat.</span></div>
+    </div>
+
+    <div class="card">
+      <h3>5 · Contrast de rotació (tren superior) <span class="tag t-rec">10 min</span></h3>
+      <p class="flow"><b>3 rondes.</b> Landmine i, després de 3 min, els llançaments.</p>
+      <div class="ex"><span class="n">Landmine rotacional pesat</span><span class="dose">3/costat</span><span class="why">Barra amb pes. Gira des del maluc, i els braços acompanyen. Control a la baixada.</span></div>
+      <div class="ex"><span class="n">Llançament rotacional de revés</span><span class="dose">4/costat</span><span class="why">Pilota de 3-4 kg, de costat a la paret. Carrega a la cama de darrere i llança girant maluc i després espatlles.</span></div>
+    </div>
+
+    <div class="card">
+      <h3>6 · Esprints repetits <span class="tag t-rec">8 min</span></h3>
+      <div class="ex"><span class="n">Esprints de pista (RSA)</span><span class="dose">2×6</span><span class="why">Esprints de 6-8 s amb canvis de direcció de pàdel (fons, xarxa, laterals). 15 s de descans entre esprints i 3 min entre sèries.</span></div>
+    </div>
+
+    <div class="card">
+      <h3>7 · Core i prevenció <span class="tag t-rec">10 min</span></h3>
+      <div class="ex"><span class="n">Rollout amb anelles</span><span class="dose">3×8</span><span class="why">Anelles baixes, de genolls. Estira els braços endavant sense que l'esquena s'arquegi.</span></div>
+      <div class="ex"><span class="n">Pallof press amb pas</span><span class="dose">3×6/costat</span><span class="why">A la politja. Estira els braços i fes un pas lateral sense que el tronc giri.</span></div>
+      <div class="ex"><span class="n">Excèntric de canell</span><span class="dose">2×12</span><span class="why">Pes lleuger o manuella. Puja amb l'altra mà i baixa en 3-4 s. Protegeix el colze.</span></div>
+      <div class="ex"><span class="n">Y i T a la politja</span><span class="dose">2×10</span><span class="why">Pes molt lleuger, braços estirats. Omòplats enrere i avall.</span></div>
+    </div>
+  </section>
+
+  <!-- DIJOUS -->
+  <section id="dj" class="ses" hidden>
+    <h2>Dijous · <em>Força + transferència</em></h2>
+    <div class="card hl">
+      <p>⏱️ <b>45 min</b> · Intensitat alta, però curta · 3 dies abans del partit.</p>
+      <p class="small">Força a una cama i a un braç i, al cap de poc, el gest de pàdel. Poc volum, per arribar fresc al partit.</p>
+    </div>
+
+    <div class="card">
+      <h3>1 · Escalfament <span class="tag t-rec">8 min</span></h3>
+      <div class="ex"><span class="n">Mobilitat i activació</span><span class="dose">5 min</span><span class="why">Gambada lateral, turmell a la paret i monster walk a la politja.</span></div>
+      <div class="ex"><span class="n">Pogos i split step</span><span class="dose">2×10 + 3</span><span class="why">Rebot ràpid i primer pas explosiu.</span></div>
+    </div>
+
+    <div class="card">
+      <h3>2 · Salts laterals <span class="tag t-rec">5 min</span></h3>
+      <div class="ex"><span class="n">CMJ de control</span><span class="dose">3</span><span class="why">Apunta el millor.</span></div>
+      <div class="ex"><span class="n">Skater amb aturada</span><span class="dose">3×3/costat</span><span class="why">Salt lateral llarg d'una cama a l'altra i aguanta 2 s, amb el genoll cap a la punta del peu. Descans 60 s.</span></div>
+    </div>
+
+    <div class="card">
+      <h3>3 · Complex de cama <span class="tag t-rec">12 min</span></h3>
+      <p class="flow"><b>3 rondes.</b> Búlgar amb les dues cames i, després de 3-4 min, les frenades.</p>
+      <div class="ex"><span class="n">Búlgar a la Smith</span><span class="dose">3/cama</span><span class="why">85 % (el pes amb què en faries 5-6). Peu de darrere al banc, baixa controlat i puja ràpid. Comença per la cama més dèbil.</span></div>
+      <div class="ex"><span class="n">Frenada lateral i sortida</span><span class="dose">3/costat</span><span class="why">2-3 passos laterals ràpids, frena a una cama en una passa i surt explosiu cap a l'altre costat.</span></div>
+    </div>
+
+    <div class="card">
+      <h3>4 · Complex d'empènyer <span class="tag t-rec">8 min</span></h3>
+      <p class="flow"><b>3 rondes.</b> Press amb els dos braços i, després de 3 min, els llançaments.</p>
+      <div class="ex"><span class="n">Press landmine a un braç</span><span class="dose">4/braç</span><span class="why">De peu, en posició de gambada. Empeny la barra amunt i endavant, pesat i ràpid.</span></div>
+      <div class="ex"><span class="n">Llançament de pit a un braç amb pas</span><span class="dose">3/braç</span><span class="why">Pilota de 2-3 kg. Pas endavant i llança-la amb un braç contra la paret.</span></div>
+    </div>
+
+    <div class="card">
+      <h3>5 · Complex d'estirar <span class="tag t-rec">7 min</span></h3>
+      <p class="flow"><b>3 rondes.</b> Rem i, després de 2 min, els slams.</p>
+      <div class="ex"><span class="n">Rem a un braç a la politja</span><span class="dose">5/braç</span><span class="why">Pesat. Estira cap al maluc amb l'esquena quieta.</span></div>
+      <div class="ex"><span class="n">Slam rotacional</span><span class="dose">3/costat</span><span class="why">Pilota de 4-6 kg. Puja-la per sobre de l'espatlla i clava-la a terra al costat del peu, girant el tronc.</span></div>
+    </div>
+
+    <div class="card">
+      <h3>6 · Core i prevenció <span class="tag t-rec">6 min</span></h3>
+      <div class="ex"><span class="n">Copenhaguen</span><span class="dose">2×20 s/costat</span><span class="why">Genoll o peu de dalt al banc, cos en línia. Adductors forts per als desplaçaments laterals.</span></div>
+      <div class="ex"><span class="n">Landmine rainbow</span><span class="dose">2×6/costat</span><span class="why">Lent i controlat, sense girar el maluc.</span></div>
+      <div class="ex"><span class="n">Rotació externa a 90° a la politja</span><span class="dose">2×12</span><span class="why">Pes lleuger.</span></div>
+      <div class="ex"><span class="n">Bessons a una cama a la Smith</span><span class="dose">2×10/cama</span><span class="why">Puja explosiu i baixa en 3 s.</span></div>
+    </div>
+  </section>
+
+  <!-- ORDRE -->
+  <section id="ordre" hidden>
+    <h2>Per què <em>aquest ordre</em></h2>
+    <div class="card hl">
+      <p>⚡ Com més ràpid i precís és un exercici, <b>més amunt va a la sessió</b>. La fatiga fa saltar menys, allarga el temps de contacte amb el terra i espatlla la coordinació.</p>
+      <p>Si el CMJ o els salts es fan cansat, entrenes una versió lenta del gest i <b>no generes adaptació de potència</b>. Per això la sèrie s'atura quan el salt o la velocitat baixen, no quan s'acaben les repeticions.</p>
+    </div>
+    <div class="card">
+      <h3>📋 L'ordre de cada sessió</h3>
+      <ol class="ord">
+        <li><div><b>Escalfament</b><span>Temperatura, mobilitat i activació. Acaba amb 2-3 estímuls ràpids.</span></div></li>
+        <li><div><b>CMJ de control</b><span>Semàfor del dia: si baixa més d'un 10 %, es retalla.</span></div></li>
+        <li><div><b>Agilitat i velocitat</b><span>És el que més pateix la fatiga, perquè hi ha decisió i coordinació.</span></div></li>
+        <li><div><b>Pliometria i salts</b><span>Fresc, 3-5 contactes per sèrie i descans complet.</span></div></li>
+        <li><div><b>Llançaments i potència amb càrrega</b><span>Són gestos ràpids: abans de la força pesada.</span></div></li>
+        <li><div><b>Força màxima</b><span>Primer el tren inferior, després el superior. En parelles per aprofitar el descans.</span></div></li>
+        <li><div><b>Força accessòria i unilateral</b></div></li>
+        <li><div><b>Core d'estabilitat</b><span>Pallof i antirotació al final: un tronc cansat abans d'un esquat pesat és un risc. Els llançaments rotacionals són potència i van a dalt.</span></div></li>
+        <li><div><b>Esprints repetits</b><span>Si toquen, sempre després de la força.</span></div></li>
+        <li><div><b>Prevenció</b><span>Espatlla, colze, bessons i isquios. No es retalla mai.</span></div></li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>🔁 L'excepció: el contrast</h3>
+      <p>Els dies de transferència posem una sèrie pesada <b>abans</b> del salt a propòsit. El pes "desperta" el sistema nerviós i el salt surt més potent (potenciació).</p>
+      <p>Només funciona si:</p>
+      <ul>
+        <li>La sèrie pesada és curta: <b>2-3 repeticions al 80-90 %</b>, lluny de la fallada.</li>
+        <li>Hi ha <b>3-6 minuts</b> de descans abans del gest explosiu (als contrasts de cames, la ronda sencera i 4 min).</li>
+        <li>El salt surt igual o millor que el CMJ de control. Si surt pitjor, aquell dia fes els salts sense la sèrie pesada.</li>
+      </ul>
+      <p class="small mut">Funciona millor en jugadors forts, com un professional. En jugadors amb poca força, la fatiga guanya a la potenciació.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">Coach Huguet · actualitzat l'11/12/2026</footer>
+<script>
+  (function () {
+    var tabs = document.querySelectorAll('nav button');
+    function show(t) {
+      tabs.forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.t === t)); });
+      document.querySelectorAll('main section').forEach(function (s) { s.hidden = s.id !== t; });
+    }
+    tabs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        show(b.dataset.t);
+        b.scrollIntoView({ inline: 'center', block: 'nearest' });
+        var nav = document.querySelector('nav');
+        if (window.scrollY > nav.offsetTop) window.scrollTo(0, nav.offsetTop);
+      });
+    });
+    var h = (location.hash || '').slice(1);
+    if (document.getElementById(h)) show(h);
+  })();
+</script>
+<!--BODY-END-->
+</body>
+</html>
